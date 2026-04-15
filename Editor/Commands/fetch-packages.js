@@ -144,6 +144,12 @@ try {
     execSync(`git remote add origin ${repositoryUrl.replace(/^git\+/, "")}`);
   }
 
+  // On Windows, enable long path support for this local repo to avoid
+  // MAX_PATH (260-char) failures when git writes pack files under deep cache paths.
+  if (process.platform === "win32") {
+    execSync("git config core.longpaths true");
+  }
+
   // Fast fetch repo to get refs
   console.log("\n>> Fast fetch repo to get refs");
   execSync(
